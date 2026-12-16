@@ -2,6 +2,7 @@ import { appError } from '../middleware/appError.js';
 import * as userService from '../services/userService.js'; 
 import * as ownerService from '../services/ownerService.js'; 
 import jwt from 'jsonwebtoken';
+import { JWT_SECRET } from '../config/jwt.js';
 import { validateOwnerRegistration } from '../utils/validators.js';
 
 // handles new owner registration
@@ -85,7 +86,7 @@ export const loginOwner = async (req, res, next) => {
                 username: owner.username,
                 role: "owner"
             },
-            process.env.JWT_SECRET || 'your_secret_key',
+            JWT_SECRET,
             { expiresIn: '1h' }
         );
 

@@ -1,19 +1,16 @@
 // security/passwordSecurity.js
+import bcrypt from 'bcryptjs';
 
-// functions that Provides simple scrambling logic
-export const scramblePassword = (password) => {
-    if (!password) return '';
-    // Reverse the password string
-    const reversed = password.split('').reverse().join('');
-    // Encode reversed password to base64
-    const scrambled = Buffer.from(reversed).toString('base64');
-    
-    return `scrambled_${scrambled}`;
+// cost factor for bcrypt: each +1 doubles the hashing time
+const SALT_ROUNDS = 10;
+
+// hashes a plain-text password with a random salt (bcrypt)
+export const hashPassword = async (password) => {
+    return bcrypt.hash(password, SALT_ROUNDS);
 };
 
-// function for verification 
-export const verifyPassword = (firstPassword, secondPassword) => {
-    // Compare scrambled version of input with stored value
-    const scrambledInput = scramblePassword(firstPassword);
-    return scrambledInput === secondPassword;
+// checks a plain-text password against a stored bcrypt hash
+export const verifyPassword = async (plainPassword, storedHash) => {
+    if (!plainPassword || !storedHash) return false;
+    return bcrypt.compare(plainPassword, storedHash);
 };

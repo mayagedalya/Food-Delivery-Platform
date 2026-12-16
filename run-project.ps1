@@ -18,6 +18,14 @@ $env:REACT_NATIVE_PORT=$ReactNativePort
 $env:MY_LAN_IP=$LanIP
 $env:EXPO_PUBLIC_API_PORT=$NodePort
 
+# JWT signing key: taken from the environment or .env if set, otherwise a random one is generated for this run
+if (-not $env:JWT_SECRET -and -not (Select-String -Path "$PSScriptRoot\.env" -Pattern '^JWT_SECRET=.+' -Quiet -ErrorAction SilentlyContinue)) {
+    $bytes = New-Object byte[] 48
+    [System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
+    $env:JWT_SECRET = [Convert]::ToBase64String($bytes)
+    Write-Host "Generated a random JWT_SECRET for this run (logins will expire when the server restarts)." -ForegroundColor Yellow
+}
+
 Set-Location "$PSScriptRoot"
 
 Write-Host "🚀 Starting Docker with Node Port: $env:PORT and LAN IP: $env:MY_LAN_IP..." -ForegroundColor Green

@@ -1,4 +1,5 @@
 import jwt from 'jsonwebtoken';
+import { JWT_SECRET } from '../config/jwt.js';
 import * as userRepository from '../repositories/userRepository.js';
 import { appError } from './appError.js';
 
@@ -12,9 +13,8 @@ export const authenticate = (req, res, next) => {
     const token = authHeader.split(' ')[1];
 
     try {
-        const secretKey = process.env.JWT_SECRET || 'your_secret_key';
         // verify token authenticity
-        const decoded = jwt.verify(token, secretKey);
+        const decoded = jwt.verify(token, JWT_SECRET);
         // attach user info to the request for use in controllers
         req.user = decoded;
         next();

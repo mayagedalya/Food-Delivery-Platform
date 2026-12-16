@@ -1,6 +1,6 @@
 import { User } from '../models/classes/users.js';
 import * as userRepository from '../repositories/userRepository.js'; 
-import { verifyPassword, scramblePassword } from '../security/passwordSecurity.js';
+import { verifyPassword, hashPassword } from '../security/passwordSecurity.js';
 import { appError } from '../middleware/appError.js';
 import crypto from 'crypto';
 
@@ -12,7 +12,7 @@ export const registerUser = async (username, phone, address, location, password,
         return new appError("Username already exists.", 400);
     }
 
-    const scrambledPassword = scramblePassword(password);
+    const hashedPassword = await hashPassword(password);
     const newId = crypto.randomUUID();
 
     const initialAddress = {
@@ -31,7 +31,7 @@ export const registerUser = async (username, phone, address, location, password,
         [initialAddress],
         displayName,
         image,
-        scrambledPassword
+        hashedPassword
     );
 
     await userRepository.addUser(newUser); 
@@ -49,8 +49,8 @@ export const loginUser = async (username, password) => {
         return new appError("Invalid username or password", 401);
     }
 
-    // compare provided password with stored scrambled password
-    const isPasswordValid = verifyPassword(password, user.password);
+    // compare provided password with the stored hash
+    const isPasswordValid = await verifyPassword(password, user.password);
 
     if (!isPasswordValid) {
         return new appError("Invalid username or password", 401);
@@ -185,14 +185,14 @@ export const changePassword = async (userId, currentPassword, newPassword) => {
     const user = await userRepository.getUserById(userId); 
     if (!user) return new appError("User not found", 404);
     // validate the current password first
-    const isPasswordValid = verifyPassword(currentPassword, user.password);
+    const isPasswordValid = await verifyPassword(currentPassword, user.password);
     if (!isPasswordValid) {
         return new appError("The current password is not correct", 400);
     }
-    // prepare new scrambled password
-    const scrambledNewPassword = scramblePassword(newPassword);
+    // hash the new password
+    const hashedNewPassword = await hashPassword(newPassword);
     // update the record in the DB
-    const updatedUser = await userRepository.updateUser(userId, { password: scrambledNewPassword }); 
+    const updatedUser = await userRepository.updateUser(userId, { password: hashedNewPassword }); 
     if (!updatedUser) return new appError("User not found", 404);
     return true;
 };

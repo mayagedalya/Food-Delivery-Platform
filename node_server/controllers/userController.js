@@ -1,6 +1,7 @@
 import { appError } from '../middleware/appError.js';
 import * as userService from '../services/userService.js'; 
 import jwt from 'jsonwebtoken';
+import { JWT_SECRET } from '../config/jwt.js';
 
 // Validates that all required registration fields are present.
 const validateRegistrationBody = (body) => {
@@ -105,7 +106,7 @@ export const loginUser = async (req, res, next) => {
         
         const token = jwt.sign(
             { id: user.id, username: user.username, role:"user" }, 
-            process.env.JWT_SECRET || 'your_secret_key',
+            JWT_SECRET,
             { expiresIn: '365d' }
         );
 

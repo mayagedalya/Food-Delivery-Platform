@@ -1,6 +1,6 @@
 import * as ownerRepository from '../repositories/ownerRepository.js';
 import { appError } from '../middleware/appError.js';
-import { verifyPassword, scramblePassword } from '../security/passwordSecurity.js';
+import { verifyPassword, hashPassword } from '../security/passwordSecurity.js';
 import { Restaurant } from '../models/classes/restaurants.js';
 import { createRestaurant } from './restaurantService.js';
 import { Owner } from '../models/classes/owners.js';
@@ -13,10 +13,10 @@ export const registerOwner = async (username, password, restaurantName, restaura
         return new appError("Username already exists.", 400);
     }
     // prepare user for DB
-    const scrambledPassword = scramblePassword(password);
+    const hashedPassword = await hashPassword(password);
     const id = crypto.randomUUID();
 
-    const owner = new Owner(id, username, scrambledPassword);
+    const owner = new Owner(id, username, hashedPassword);
     await ownerRepository.addOwner(owner);
     // create the restaurant and link it to the owner
     const restaurant = await addRestaurantToOwner(id, restaurantName, restaurantAddress, location, openingHours, categories, restaurantImage);
@@ -50,7 +50,7 @@ export const addRestaurantToOwner = async (ownerId, name, address, location, ope
     return restaurant;
 };
 
-// authenticates an owner against the stored scrambled password.
+// authenticates an owner against the stored password hash.
 export const loginOwner = async (username, password) => {
     const owner = await ownerRepository.getOwnerByUserName(username); 
 
@@ -58,7 +58,7 @@ export const loginOwner = async (username, password) => {
         return new appError("Invalid username or password", 401);
     }
 
-    const isPasswordValid = verifyPassword(password, owner.password);
+    const isPasswordValid = await verifyPassword(password, owner.password);
 
     if (!isPasswordValid) {
         return new appError("Invalid username or password", 401);

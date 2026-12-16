@@ -26,7 +26,7 @@ To simplify the startup process and automatically resolve local network IP addre
 All data (users, restaurants, orders) is stored in MongoDB. The data is kept safe in the mongo volume, ensuring that restarting the Docker containers does not result in data loss.
 
 ## Password Storage
-Passwords are hashed with bcrypt (salted, cost factor 10) and are never stored in plain text. If your local database was created before this change, reset it once with `docker-compose down -v` and run the script again: the seed recreates the demo data.
+Passwords are hashed with bcrypt (salted, cost factor 10) and are never stored in plain text. If your local database was created before this change, reset it once with `docker-compose --profile seed down -v` and run the script again: the seed recreates the demo data.
 
 
 

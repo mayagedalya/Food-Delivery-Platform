@@ -33,7 +33,7 @@ services:
       - CPP_SERVER_HOST=cpp_backend 
       - CPP_SERVER_PORT=${MY_CPP_PORT:-5000}
       - MONGO_URI=mongodb://mongo:27017/wolt
-      - JWT_SECRET=${JWT_SECRET:?JWT_SECRET is not set. Run run-project.ps1 or create a .env file from .env.example}
+      - JWT_SECRET=${JWT_SECRET:-}
   
   seeder:
     profiles: ["seed"]

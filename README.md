@@ -80,15 +80,27 @@ Default ports: Node.js 5000, C++ 8080, web app 3000, Expo 8081. To choose other 
 Ports must be between 1024 and 65535, free, and different from each other.
 
 - The script finds your LAN IP for the Expo mobile client, and generates a random `JWT_SECRET` for the run unless you set one in your environment or in a `.env` file (see `.env.example`).
-- About 15 seconds after startup, a seed script fills the database with demo restaurants and menus.
+- About 15 seconds after startup, a seed script fills the database with 21 demo restaurants and 87 dishes, all with photos.
 - **Web app:** open http://localhost:3000. **Mobile app:** scan the QR code shown in the terminal with Expo Go.
-- **Demo owner account:** username `master_admin`, password `Password123!`. Customers can register from the app.
+- **Demo accounts** (password `Password123!` for both): owner `master_admin`, customer `demo_user`.
 
 ## Workflow
 
 We worked in Agile sprints managed in Jira (epics, stories and sub-tasks). Every feature was developed in its own branch and merged into `main` only through a pull request reviewed and approved by another team member.
 
 ## Screenshots
+
+### Web app
+
+| Home page | Restaurant menu and cart |
+| :---: | :---: |
+| <img alt="Home page with restaurants sorted by distance" src="docs/screenshots/web-home.jpg" /> | <img alt="Restaurant menu with items in the cart" src="docs/screenshots/web-restaurant-cart.jpg" /> |
+| **Dark mode** | **Owner dashboard** |
+| <img alt="Home page in dark mode" src="docs/screenshots/web-dark-mode.jpg" /> | <img alt="Owner dashboard with managed restaurants" src="docs/screenshots/web-owner-dashboard.jpg" /> |
+
+<p align="center"><img width="600" alt="Owner menu management" src="docs/screenshots/web-menu-management.jpg" /><br/><em>Menu management for restaurant owners</em></p>
+
+### Mobile app
 
 | Login | Registration | Light mode | Dark mode |
 | :---: | :---: | :---: | :---: |
@@ -98,7 +110,7 @@ We worked in Agile sprints managed in Jira (epics, stories and sub-tasks). Every
 | :---: | :---: | :---: | :---: |
 | <img width="200" alt="Shopping cart" src="https://github.com/user-attachments/assets/c85dfb39-c621-4174-99d8-1584a61ad1ca" /> | <img width="200" alt="User profile" src="https://github.com/user-attachments/assets/82dbda8d-a7d8-4f55-9ea5-bdc1ce96ed1c" /> | <img width="200" alt="Owner home page" src="https://github.com/user-attachments/assets/33e9dd17-7502-4db2-8f09-d6b88eea3277" /> | <img width="200" alt="Adding a restaurant" src="https://github.com/user-attachments/assets/c354f5da-6af8-4b5a-9dde-f35a9fb9d108" /> |
 
-More screenshots, including the order process, are in [wiki/screenshots.md](wiki/screenshots.md).
+More screenshots, including the order process, are in [wiki/screenshots.md](wiki/screenshots.md). Food photos in the demo data are free images from [Unsplash](https://unsplash.com/license).
 
 ## Documentation
 

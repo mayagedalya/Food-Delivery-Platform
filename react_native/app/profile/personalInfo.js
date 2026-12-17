@@ -76,7 +76,7 @@ export default function PersonalInfoScreen() {
                     source={
                         !form.image
                         ? fallbackImage
-                        : form.image.startsWith('data:')
+                        : /^(data:|https?:)/.test(form.image)
                             ? { uri: form.image }
                             : imageMapping[form.image] || fallbackImage
                     }

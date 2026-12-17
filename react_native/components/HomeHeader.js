@@ -61,7 +61,7 @@ export default function HomeHeader({ searchQuery, setSearchQuery }) {
               <Image
                           source={!user.image
                                           ? fallbackImage
-                                          : user.image.startsWith('data:')
+                                          : /^(data:|https?:)/.test(user.image)
                                               ? { uri: user.image }
                                               : imageMapping[user.image] || fallbackImage}
                             style={styles.avatar} />

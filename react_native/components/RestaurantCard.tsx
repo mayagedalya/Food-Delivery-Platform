@@ -65,7 +65,7 @@ export default function RestaurantCard({ rest, user, isFavorite, toggleFavorite,
                 source={
                     !restaurant.image
                     ? fallbackImage
-                    : restaurant.image.startsWith('data:')
+                    : /^(data:|https?:)/.test(restaurant.image)
                         ? { uri: restaurant.image }
                         : imageMapping[restaurant.image] || fallbackImage
                 }

@@ -167,7 +167,7 @@ const handleLogout = async () => {
         <Image
             source={!userData.image
                             ? fallbackImage
-                            : userData.image.startsWith('data:')
+                            : /^(data:|https?:)/.test(userData.image)
                                 ? { uri: userData.image }
                                 : imageMapping[userData.image] || fallbackImage}
               style={styles.avatar} />

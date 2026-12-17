@@ -202,7 +202,7 @@ export default function RestaurantInfoEditor({
                 source={
                     !restaurant.image
                     ? fallbackImage
-                    : restaurant.image.startsWith('data:')
+                    : /^(data:|https?:)/.test(restaurant.image)
                         ? { uri: restaurant.image }
                         : imageMapping[restaurant.image] || fallbackImage
                 }

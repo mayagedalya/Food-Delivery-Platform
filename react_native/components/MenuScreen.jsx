@@ -112,7 +112,7 @@ export default function MenuScreen({ visible, onClose, restaurantId, isFavorite,
                     source={
                         !restaurant.image
                         ? restaurantFallback
-                        : restaurant.image.startsWith('data:')
+                        : /^(data:|https?:)/.test(restaurant.image)
                             ? { uri: restaurant.image }
                             : imageMapping[restaurant.image] || restaurantFallback
                     }
@@ -216,7 +216,7 @@ export default function MenuScreen({ visible, onClose, restaurantId, isFavorite,
                                                     source={
                                                         !item.image
                                                         ? productFallback
-                                                        : item.image.startsWith('data:')
+                                                        : /^(data:|https?:)/.test(item.image)
                                                             ? { uri: item.image }
                                                             : imageMapping[item.image] || productFallback
                                                     }  

@@ -68,7 +68,7 @@ export default function FavoritesScreen() {
                                 source={
                             !item.image
                             ? fallbackImage
-                            : item.image.startsWith('data:')
+                            : /^(data:|https?:)/.test(item.image)
                                 ? { uri: item.image }
                                 : imageMapping[item.image] || fallbackImage
                         }  

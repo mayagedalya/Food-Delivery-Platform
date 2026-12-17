@@ -125,7 +125,7 @@ export default function ProductManager({
                                     <Image source={
                                         !prod.image
                                         ? fallbackImage
-                                        : prod.image.startsWith('data:')
+                                        : /^(data:|https?:)/.test(prod.image)
                                             ? { uri: prod.image }
                                             : imageMapping[prod.image] || fallbackImage
                                     } style={styles.image} />
@@ -163,7 +163,7 @@ export default function ProductManager({
                                                 <Image source={
                                                     !editingProduct.image
                                                     ? fallbackImage
-                                                    : editingProduct.image.startsWith('data:')
+                                                    : /^(data:|https?:)/.test(editingProduct.image)
                                                         ? { uri: editingProduct.image }
                                                         : imageMapping[editingProduct.image] || fallbackImage
                                                 } style={styles.previewImage} />

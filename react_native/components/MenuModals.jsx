@@ -33,7 +33,7 @@ export function ProductDetailsModal({ visible, product, onClose, onAdd }) {
                     <Image source={
                     !product.image
                     ? fallbackImage
-                    : product.image.startsWith('data:')
+                    : /^(data:|https?:)/.test(product.image)
                         ? { uri: product.image }
                         : imageMapping[product.image] || fallbackImage
                 }

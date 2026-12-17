@@ -102,13 +102,11 @@ We worked in Agile sprints managed in Jira (epics, stories and sub-tasks). Every
 
 ### Mobile app
 
-| Login | Registration | Light mode | Dark mode |
+| Home page | Restaurant menu | Shopping cart | Dark mode |
 | :---: | :---: | :---: | :---: |
-| <img width="200" alt="Login screen" src="https://github.com/user-attachments/assets/2f2e39ad-09f3-4b97-9a31-031a4ea363bc" /> | <img width="200" alt="Registration screen" src="https://github.com/user-attachments/assets/349ce40a-e055-4f3b-aef7-b3559859dcd9" /> | <img width="200" alt="Home page in light mode" src="https://github.com/user-attachments/assets/4e3ae229-4229-4e81-af6f-f10c7c0f1aad" /> | <img width="200" alt="Home page in dark mode" src="https://github.com/user-attachments/assets/67492297-d1e1-4c56-a4c0-ccd6f9ece80a" /> |
-
-| Shopping cart | Profile | Owner home page | Adding a restaurant |
-| :---: | :---: | :---: | :---: |
-| <img width="200" alt="Shopping cart" src="https://github.com/user-attachments/assets/c85dfb39-c621-4174-99d8-1584a61ad1ca" /> | <img width="200" alt="User profile" src="https://github.com/user-attachments/assets/82dbda8d-a7d8-4f55-9ea5-bdc1ce96ed1c" /> | <img width="200" alt="Owner home page" src="https://github.com/user-attachments/assets/33e9dd17-7502-4db2-8f09-d6b88eea3277" /> | <img width="200" alt="Adding a restaurant" src="https://github.com/user-attachments/assets/c354f5da-6af8-4b5a-9dde-f35a9fb9d108" /> |
+| <img width="200" alt="Home page with restaurants sorted by distance" src="docs/screenshots/mobile-home.jpg" /> | <img width="200" alt="Restaurant menu with items in the cart" src="docs/screenshots/mobile-restaurant-menu.jpg" /> | <img width="200" alt="Shopping cart with quantities and delivery address" src="docs/screenshots/mobile-cart.jpg" /> | <img width="200" alt="Home page in dark mode" src="docs/screenshots/mobile-dark-mode.jpg" /> |
+| **Login** | **Profile** | **Owner home page** | **Menu management** |
+| <img width="200" alt="Login screen" src="docs/screenshots/mobile-login.jpg" /> | <img width="200" alt="User profile" src="docs/screenshots/mobile-profile.jpg" /> | <img width="200" alt="Owner home page with managed restaurants" src="docs/screenshots/mobile-owner-home.jpg" /> | <img width="200" alt="Owner menu management" src="docs/screenshots/mobile-menu-management.jpg" /> |
 
 More screenshots, including the order process, are in [wiki/screenshots.md](wiki/screenshots.md). Food photos in the demo data are free images from [Unsplash](https://unsplash.com/license).
 
